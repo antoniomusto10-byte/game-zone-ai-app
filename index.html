@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Zone AI</title>
+  <meta name="description" content="Ingresso privato a Game Zone AI">
+  <meta name="theme-color" content="#07142e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Game Zone AI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#07142e; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; background:#07142e; }
+    #loading { position:fixed; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:24px; color:#fff; text-align:center; background:radial-gradient(circle at 50% 35%,#123d75 0,#07142e 62%); transition:opacity .35s ease; }
+    #loading.hidden { opacity:0; pointer-events:none; }
+    #loading img { width:min(68vw,320px); aspect-ratio:1; object-fit:cover; border-radius:24%; box-shadow:0 18px 55px rgba(0,0,0,.45); }
+    #loading h1 { margin:0; font-size:clamp(28px,8vw,44px); letter-spacing:.02em; }
+    #loading p { margin:0; color:#d7e5ff; font-size:17px; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+    button, .open { border:0; border-radius:999px; padding:13px 20px; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
+    #install { display:none; background:#f28b24; color:#111827; }
+    .open { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+  <main id="loading" aria-live="polite">
+    <img src="icons/icon-512.png" alt="Game Zone AI">
+    <h1>Game Zone AI</h1>
+    <p id="status">Apertura del software…</p>
+    <div class="actions">
+      <button id="install" type="button">Installa Game Zone AI</button>
+      <a class="open" href="https://game-zone-ai-dsrzwjejadumtltzaenwcp.streamlit.app/?embed=true" target="_blank" rel="noopener">Apri a schermo intero</a>
+    </div>
+  </main>
+  <iframe id="app" title="Game Zone AI" src="https://game-zone-ai-dsrzwjejadumtltzaenwcp.streamlit.app/?embed=true" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+  <script>
+    const loading = document.getElementById('loading');
+    const status = document.getElementById('status');
+    const frame = document.getElementById('app');
+    let loaded = false;
+    frame.addEventListener('load', () => {
+      loaded = true;
+      window.setTimeout(() => loading.classList.add('hidden'), 900);
+    });
+    window.setTimeout(() => {
+      if (!loaded) status.textContent = 'Sta impiegando più del solito: attendi oppure apri a schermo intero.';
+    }, 12000);
+
+    let installPrompt = null;
+    const installButton = document.getElementById('install');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.style.display = 'inline-block';
+      loading.classList.remove('hidden');
+      status.textContent = 'Installa l’icona Game Zone AI sul cellulare.';
+    });
+    installButton.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.style.display = 'none';
+      loading.classList.add('hidden');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

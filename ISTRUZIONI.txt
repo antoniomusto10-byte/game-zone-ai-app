@@ -1,0 +1,44 @@
+GAME ZONE AI — PAGINA D'INGRESSO CON ICONA E NOME
+
+Questa cartella contiene solo la pagina d'ingresso pubblica:
+- index.html
+- manifest.webmanifest
+- sw.js
+- .nojekyll
+- icons/ con la tua immagine ritagliata quadrata
+
+Non contiene password, codice del software o dati. Il software resta su Streamlit
+e continua a chiedere il login privato di Antonio, Francesco o Donato.
+
+PUBBLICAZIONE CON GITHUB PAGES
+1. Su GitHub crea un nuovo repository pubblico chiamato: game-zone-ai-app
+   Non aggiungere README, .gitignore o licenza.
+2. Estrai questo zip in una nuova cartella sul Desktop chiamata: game-zone-ai-app
+   I file index.html, manifest.webmanifest e sw.js devono stare nella cartella principale,
+   non dentro un'altra sottocartella.
+3. Apri la cartella game-zone-ai-app in VS Code e nel terminale esegui:
+   git init
+   git branch -M main
+   git add .
+   git commit -m "Pagina ingresso Game Zone AI"
+   git remote add origin https://github.com/antoniomusto10-byte/game-zone-ai-app.git
+   git push -u origin main
+4. Su GitHub apri il repository game-zone-ai-app:
+   Settings > Pages > Build and deployment
+   Source: Deploy from a branch
+   Branch: main
+   Cartella: / (root)
+   Save
+5. Dopo circa un minuto l'indirizzo sarà:
+   https://antoniomusto10-byte.github.io/game-zone-ai-app/
+
+PROVA PRIMA TU, ANTONIO
+1. Apri il nuovo indirizzo sul cellulare.
+2. Controlla che si veda la tua immagine e il nome Game Zone AI.
+3. Installa l'app oppure aggiungila alla schermata Home.
+4. Apri l'icona dalla Home e fai il login.
+5. Prova: Partite > Analisi > tasto indietro del cellulare.
+   Deve tornare a Partite, senza riportarti al login.
+6. Prova anche Schedine e poi il tasto indietro.
+7. Solo se tutto funziona, manda il nuovo link a Francesco e Donato.
+   Loro dovranno salvare il nuovo link in Home al posto del vecchio collegamento Streamlit.
